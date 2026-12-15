@@ -7,7 +7,13 @@
   "plugins": [
     {
       "name": "fusion-integrator",
-      "source": "./plugins/fusion-integrator",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/RamisGit-cyber/fusion-integrator.git",
+        "path": "plugins/fusion-integrator",
+        "ref": "v1.2.0",
+        "sha": "173a6958c0f91303a397f63b7ff668210451690a"
+      },
       "version": "1.2.0",
       "description": "Собирает и настраивает ИИ-агентов клиентов на платформе fusion-ai.app по методологии Fusion"
     }
