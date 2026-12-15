@@ -104,7 +104,7 @@ Claude сам выполнит обе команды (песочницу Claude 
 - Тесты без сети: `python3 -m unittest discover -s tests`.
 - История версий: `CHANGELOG.md`.
 - Структура: `plugins/fusion-integrator/skills/fusion-integrator/` (SKILL.md, references/, scripts/), `plugins/fusion-integrator/skills/prompt-architect/` (SKILL.md, references/).
-- Релиз: main + тег + `git push origin main:stable` (маркетплейс следит за веткой `stable`).
+- Релиз (с 15.12.2026 ветки `main` и `stable` меняются только через Pull Request, теги `v*` не удаляются и не перезаписываются). Плагин закреплён: ученики и партнёры получают только то, на что указывают `ref` и `sha` в `.claude-plugin/marketplace.json`, правка в `main` сама до них не доходит. Порядок: 1) поднять `version` в `plugin.json` и `marketplace.json`, записать в `CHANGELOG.md`, влить в `main` через PR; 2) поставить тег `vX.Y.Z` на этот коммит (`git tag vX.Y.Z <sha> && git push origin vX.Y.Z`); 3) отдельным PR поменять `ref` на `vX.Y.Z` и `sha` на полный коммит тега; 4) слить и проверить чистой установкой (`claude plugin marketplace add RamisGit-cyber/fusion-integrator`, `claude plugin install fusion-integrator@fusion-integrator`). Адрес в `url` только полный `https://github.com/...git`: короткая форма `owner/repo` клонируется по SSH и у партнёров падает.
 
 Честная оговорка: в режиме без остановок Claude технически может изменить файлы входа или прочитать токен сессии, защита тут на правилах плагина и на правах файлов (скрипты входа доступны только для чтения). На Windows права 600/700 не применяются, файл защищён только вашим профилем пользователя. Удаление и замена документа базы знаний необратимы (бэкап хранит список документов, не содержимое), поэтому файлы клиента держите у себя.
 
